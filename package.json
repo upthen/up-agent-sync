@@ -3,7 +3,7 @@
   "displayName": "Proj Agent Sync",
   "description": "Synchronize AI agent configurations (Claude Code, Copilot, Codex, OpenCode) across your workspace",
   "version": "0.1.0",
-  "publisher": "up-agent-sync",
+  "publisher": "Cherish",
   "license": "MIT",
   "keywords": [
     "agent",
@@ -18,7 +18,9 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
+  "categories": [
+    "Other"
+  ],
   "activationEvents": [
     "onStartupFinished"
   ],
@@ -166,7 +168,10 @@
         "agentSync.strategy": {
           "type": "string",
           "default": "copy",
-          "enum": ["copy", "symlink"],
+          "enum": [
+            "copy",
+            "symlink"
+          ],
           "description": "Sync strategy: copy files or create symbolic links"
         },
         "agentSync.autoSync": {
@@ -182,7 +187,11 @@
         "agentSync.scope": {
           "type": "string",
           "default": "user",
-          "enum": ["user", "workspace", "both"],
+          "enum": [
+            "user",
+            "workspace",
+            "both"
+          ],
           "description": "Sync scope: user-global configs, workspace configs, or both"
         }
       }

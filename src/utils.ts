@@ -1,8 +1,11 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import * as fs from "fs";
+import * as path from "path";
 
 /** Parse YAML frontmatter from markdown content. Returns { frontmatter, body } */
-export function parseFrontmatter(content: string): { frontmatter: Record<string, unknown>; body: string } {
+export function parseFrontmatter(content: string): {
+  frontmatter: Record<string, unknown>;
+  body: string;
+} {
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   if (!match) {
     return { frontmatter: {}, body: content };
@@ -17,7 +20,7 @@ export function parseFrontmatter(content: string): { frontmatter: Record<string,
       const key = kvMatch[1];
       let value: unknown = kvMatch[2].trim();
       // Remove surrounding quotes
-      if (typeof value === 'string' && /^["'].*["']$/.test(value)) {
+      if (typeof value === "string" && /^["'].*["']$/.test(value)) {
         value = (value as string).slice(1, -1);
       }
       frontmatter[key] = value;
@@ -27,7 +30,10 @@ export function parseFrontmatter(content: string): { frontmatter: Record<string,
 }
 
 /** Recursively find files matching a pattern in a directory */
-export async function findFiles(dir: string, pattern: RegExp): Promise<string[]> {
+export async function findFiles(
+  dir: string,
+  pattern: RegExp,
+): Promise<string[]> {
   const results: string[] = [];
   if (!fs.existsSync(dir)) {
     return results;
@@ -48,13 +54,13 @@ export async function findFiles(dir: string, pattern: RegExp): Promise<string[]>
 /** Read a file safely, return empty string if not found */
 export async function readFileSafe(filePath: string): Promise<string> {
   try {
-    return await fs.promises.readFile(filePath, 'utf-8');
+    return await fs.promises.readFile(filePath, "utf-8");
   } catch {
-    return '';
+    return "";
   }
 }
 
 /** Get the user home directory */
 export function getHomeDir(): string {
-  return process.env.HOME || process.env.USERPROFILE || '';
+  return process.env.HOME || process.env.USERPROFILE || "";
 }

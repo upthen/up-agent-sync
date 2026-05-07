@@ -1,11 +1,11 @@
 /** Supported agent types */
-export type AgentType = 'claude' | 'copilot' | 'codex' | 'opencode';
+export type AgentType = "claude" | "copilot" | "codex" | "opencode";
 
 /** Sync strategy */
-export type SyncStrategy = 'copy' | 'symlink';
+export type SyncStrategy = "copy" | "symlink";
 
 /** Classification of a config item's compatibility */
-export type Compatibility = 'universal' | 'transformable' | 'incompatible';
+export type Compatibility = "universal" | "transformable" | "incompatible";
 
 /** A skill definition found in an agent's config */
 export interface Skill {
@@ -97,13 +97,13 @@ export interface AnalysisReport {
 
 /** Sync operation to execute */
 export interface SyncOperation {
-  type: 'copy' | 'symlink' | 'transform';
+  type: "copy" | "symlink" | "transform";
   sourcePath: string;
   targetPath: string;
   sourceAgent: AgentType;
   targetAgent: AgentType;
   itemName: string;
-  itemType: 'skill' | 'instruction' | 'agentDef' | 'mcpServer';
+  itemType: "skill" | "instruction" | "agentDef" | "mcpServer";
 }
 
 /** Result of a sync execution */

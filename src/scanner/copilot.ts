@@ -1,7 +1,13 @@
-import * as path from 'path';
-import * as fs from 'fs';
-import { AgentConfig, Skill, Instruction, AgentDef, McpServer } from '../model/manifest';
-import { parseFrontmatter, findFiles, readFileSafe } from '../utils';
+import * as path from "path";
+import * as fs from "fs";
+import {
+  AgentConfig,
+  Skill,
+  Instruction,
+  AgentDef,
+  McpServer,
+} from "../model/manifest";
+import { parseFrontmatter, findFiles, readFileSafe } from "../utils";
 
 /**
  * Scan GitHub Copilot project-level configuration.
@@ -14,9 +20,15 @@ import { parseFrontmatter, findFiles, readFileSafe } from '../utils';
  *   - <workspace>/<configRoot>/prompts/                 — legacy prompt files (treated as skills)
  *   - <workspace>/.vscode/mcp.json                 — MCP servers
  */
-export async function scanCopilot(workspacePath: string, configDirName = '.github'): Promise<AgentConfig> {
+export async function scanCopilot(
+  workspacePath: string,
+  configDirName = ".github",
+): Promise<AgentConfig> {
   const configRoot = path.join(workspacePath, configDirName);
-  const preferredInstructionPath = path.join(configRoot, 'copilot-instructions.md');
+  const preferredInstructionPath = path.join(
+    configRoot,
+    "copilot-instructions.md",
+  );
   const skills: Skill[] = [];
   const instructions: Instruction[] = [];
   const agentDefs: AgentDef[] = [];
@@ -25,21 +37,21 @@ export async function scanCopilot(workspacePath: string, configDirName = '.githu
   const githubDir = configRoot;
 
   // .github/copilot-instructions.md
-  const mainInstr = path.join(githubDir, 'copilot-instructions.md');
+  const mainInstr = path.join(githubDir, "copilot-instructions.md");
   if (fs.existsSync(mainInstr)) {
     const content = await readFileSafe(mainInstr);
     const { frontmatter, body } = parseFrontmatter(content);
     instructions.push({
-      name: 'copilot-instructions.md',
+      name: "copilot-instructions.md",
       sourcePath: mainInstr,
-      sourceAgent: 'copilot',
+      sourceAgent: "copilot",
       content: body || content,
       frontmatter,
     });
   }
 
   // .github/instructions/*.instructions.md
-  const instrDir = path.join(githubDir, 'instructions');
+  const instrDir = path.join(githubDir, "instructions");
   const instrFiles = await findFiles(instrDir, /\.instructions\.md$/);
   for (const filePath of instrFiles) {
     const content = await readFileSafe(filePath);
@@ -48,7 +60,7 @@ export async function scanCopilot(workspacePath: string, configDirName = '.githu
     instructions.push({
       name: path.basename(filePath),
       sourcePath: filePath,
-      sourceAgent: 'copilot',
+      sourceAgent: "copilot",
       content: body || content,
       applyTo: frontmatter.applyTo as string | undefined,
       frontmatter,
@@ -56,25 +68,25 @@ export async function scanCopilot(workspacePath: string, configDirName = '.githu
   }
 
   // .github/agents/*.agent.md
-  const agentsDir = path.join(githubDir, 'agents');
+  const agentsDir = path.join(githubDir, "agents");
   const agentFiles = await findFiles(agentsDir, /\.agent\.md$/);
   for (const filePath of agentFiles) {
     const content = await readFileSafe(filePath);
     if (!content) continue;
     const { frontmatter, body } = parseFrontmatter(content);
-    const name = path.basename(filePath, '.agent.md');
+    const name = path.basename(filePath, ".agent.md");
     agentDefs.push({
       name: (frontmatter.name as string) || name,
-      description: (frontmatter.description as string) || '',
+      description: (frontmatter.description as string) || "",
       sourcePath: filePath,
-      sourceAgent: 'copilot',
+      sourceAgent: "copilot",
       content: body,
       frontmatter,
     });
   }
 
   // <configRoot>/skills/**/SKILL.md
-  const skillsDir = path.join(githubDir, 'skills');
+  const skillsDir = path.join(githubDir, "skills");
   const skillFiles = await findFiles(skillsDir, /^SKILL\.md$/i);
   for (const filePath of skillFiles) {
     const content = await readFileSafe(filePath);
@@ -83,9 +95,9 @@ export async function scanCopilot(workspacePath: string, configDirName = '.githu
     const dirName = path.basename(path.dirname(filePath));
     skills.push({
       name: (frontmatter.name as string) || dirName,
-      description: (frontmatter.description as string) || '',
+      description: (frontmatter.description as string) || "",
       sourcePath: filePath,
-      sourceAgent: 'copilot',
+      sourceAgent: "copilot",
       content: body,
       frontmatter,
       version: frontmatter.version as string | undefined,
@@ -93,25 +105,25 @@ export async function scanCopilot(workspacePath: string, configDirName = '.githu
   }
 
   // <configRoot>/prompts/*.prompt.md — legacy prompt files treated as skills
-  const promptsDir = path.join(githubDir, 'prompts');
+  const promptsDir = path.join(githubDir, "prompts");
   const promptFiles = await findFiles(promptsDir, /\.prompt\.md$/);
   for (const filePath of promptFiles) {
     const content = await readFileSafe(filePath);
     if (!content) continue;
     const { frontmatter, body } = parseFrontmatter(content);
-    const name = path.basename(filePath, '.prompt.md');
+    const name = path.basename(filePath, ".prompt.md");
     skills.push({
       name: (frontmatter.name as string) || name,
-      description: (frontmatter.description as string) || '',
+      description: (frontmatter.description as string) || "",
       sourcePath: filePath,
-      sourceAgent: 'copilot',
+      sourceAgent: "copilot",
       content: body,
       frontmatter,
     });
   }
 
   // .vscode/mcp.json
-  const vsMcpPath = path.join(workspacePath, '.vscode', 'mcp.json');
+  const vsMcpPath = path.join(workspacePath, ".vscode", "mcp.json");
   if (fs.existsSync(vsMcpPath)) {
     const mcpContent = await readFileSafe(vsMcpPath);
     try {
@@ -121,15 +133,25 @@ export async function scanCopilot(workspacePath: string, configDirName = '.githu
         const serverConfig = config as Record<string, unknown>;
         mcpServers.push({
           name,
-          command: (serverConfig.command as string) || '',
+          command: (serverConfig.command as string) || "",
           args: serverConfig.args as string[] | undefined,
           env: serverConfig.env as Record<string, string> | undefined,
           sourcePath: vsMcpPath,
-          sourceAgent: 'copilot',
+          sourceAgent: "copilot",
         });
       }
-    } catch { /* ignore parse errors */ }
+    } catch {
+      /* ignore parse errors */
+    }
   }
 
-  return { agent: 'copilot', configRoot, preferredInstructionPath, skills, instructions, agentDefs, mcpServers };
+  return {
+    agent: "copilot",
+    configRoot,
+    preferredInstructionPath,
+    skills,
+    instructions,
+    agentDefs,
+    mcpServers,
+  };
 }
