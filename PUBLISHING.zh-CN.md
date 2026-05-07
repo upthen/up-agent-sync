@@ -1,8 +1,10 @@
 # 发布 Proj Agent Sync
 
-[English Version](PUBLISHING.md) | [README](README.md) | [中文 README](README.zh-CN.md)
+English Version: PUBLISHING.md | README: README.md | 中文 README: README.zh-CN.md
 
 本文档说明如何将 Proj Agent Sync 打包并发布到官方 Visual Studio Code Marketplace。
+
+说明：当前脚本允许在尚未配置公开仓库地址时先完成本地打包。
 
 ## 前置条件
 
@@ -25,7 +27,7 @@ npm run compile
 npm run package:vsix
 ```
 
-该命令通过 `npx @vscode/vsce` 生成本地 `.vsix` 包。
+该命令会先编译扩展，再通过 `npm exec @vscode/vsce` 生成本地 `.vsix` 包。
 
 ## 发布到官方扩展市场
 

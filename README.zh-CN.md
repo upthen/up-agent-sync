@@ -1,6 +1,6 @@
 # Proj Agent Sync
 
-[English README](README.md) | [Publishing Guide](PUBLISHING.md) | [发布文档](PUBLISHING.zh-CN.md)
+English README: README.md | Publishing Guide: PUBLISHING.md | 发布文档: PUBLISHING.zh-CN.md
 
 Proj Agent Sync 是一个 VS Code 扩展，用于在 Claude Code、GitHub Copilot、Codex 和 OpenCode 之间扫描、预览、导入和同步项目内的 agent 配置。
 
@@ -79,4 +79,4 @@ npm run package:vsix
 
 ## 发布扩展市场
 
-英文发布说明见 [PUBLISHING.md](PUBLISHING.md)，中文发布说明见 [PUBLISHING.zh-CN.md](PUBLISHING.zh-CN.md)。
+英文发布说明见 `PUBLISHING.md`，中文发布说明见 `PUBLISHING.zh-CN.md`。

@@ -1,6 +1,6 @@
 # Proj Agent Sync
 
-[中文文档](README.zh-CN.md) | [Publishing Guide](PUBLISHING.md) | [发布文档](PUBLISHING.zh-CN.md)
+Chinese README: README.zh-CN.md | Publishing Guide: PUBLISHING.md | 中文发布文档: PUBLISHING.zh-CN.md
 
 Proj Agent Sync is a VS Code extension for scanning, previewing, importing, and synchronizing project-local AI agent configurations across Claude Code, GitHub Copilot, Codex, and OpenCode.
 
@@ -79,4 +79,4 @@ The generated `.vsix` file can be installed locally or uploaded during release v
 
 ## Marketplace Publishing
 
-See [PUBLISHING.md](PUBLISHING.md) for the English guide and [PUBLISHING.zh-CN.md](PUBLISHING.zh-CN.md) for the Chinese guide.
+See `PUBLISHING.md` for the English guide and `PUBLISHING.zh-CN.md` for the Chinese guide.

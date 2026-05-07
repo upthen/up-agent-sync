@@ -192,8 +192,8 @@
     "compile": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
     "watch": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
     "lint": "npx tsc --noEmit",
-    "package:vsix": "npx @vscode/vsce package",
-    "publish:vsce": "npx @vscode/vsce publish"
+    "package:vsix": "npm run compile && npm exec --yes @vscode/vsce -- package --allow-missing-repository",
+    "publish:vsce": "npm run compile && npm exec --yes @vscode/vsce -- publish --allow-missing-repository"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
