@@ -1,0 +1,204 @@
+{
+  "name": "proj-agent-sync",
+  "displayName": "Proj Agent Sync",
+  "description": "Synchronize AI agent configurations (Claude Code, Copilot, Codex, OpenCode) across your workspace",
+  "version": "0.1.0",
+  "publisher": "up-agent-sync",
+  "license": "MIT",
+  "keywords": [
+    "agent",
+    "ai",
+    "claude",
+    "copilot",
+    "codex",
+    "sync",
+    "skills",
+    "vscode-extension"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentSync.scan",
+        "title": "Proj Agent Sync: Scan Project Agents",
+        "icon": {
+          "light": "images/toolbar/light/scan.svg",
+          "dark": "images/toolbar/dark/scan.svg"
+        }
+      },
+      {
+        "command": "agentSync.sync",
+        "title": "Proj Agent Sync: Synchronize Project Agents",
+        "icon": {
+          "light": "images/toolbar/light/sync.svg",
+          "dark": "images/toolbar/dark/sync.svg"
+        }
+      },
+      {
+        "command": "agentSync.preview",
+        "title": "Proj Agent Sync: Preview Synchronization Plan",
+        "icon": {
+          "light": "images/toolbar/light/preview.svg",
+          "dark": "images/toolbar/dark/preview.svg"
+        }
+      },
+      {
+        "command": "agentSync.importSkills",
+        "title": "Proj Agent Sync: Import Local Skills",
+        "icon": {
+          "light": "images/toolbar/light/import.svg",
+          "dark": "images/toolbar/dark/import.svg"
+        }
+      },
+      {
+        "command": "agentSync.syncOperation",
+        "title": "Proj Agent Sync: Synchronize This Item",
+        "icon": "$(check)"
+      },
+      {
+        "command": "agentSync.removeAgentItem",
+        "title": "Proj Agent Sync: Remove This Agent Item",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "agentSync.ignoreOperation",
+        "title": "Proj Agent Sync: Ignore This Item",
+        "icon": "$(close)"
+      },
+      {
+        "command": "agentSync.restoreOperation",
+        "title": "Proj Agent Sync: Restore Ignored Item",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "agentSync.selectStrategy",
+        "title": "Proj Agent Sync: Select Sync Strategy",
+        "icon": {
+          "light": "images/toolbar/light/strategy.svg",
+          "dark": "images/toolbar/dark/strategy.svg"
+        }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agentSync",
+          "title": "Proj Agent Sync",
+          "icon": "images/sync.svg"
+        }
+      ]
+    },
+    "views": {
+      "agentSync": [
+        {
+          "id": "agentSync.overview",
+          "name": "Overview"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "agentSync.overview",
+        "contents": "Use the view toolbar to scan, preview, import, and synchronize project agents."
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentSync.scan",
+          "when": "view == agentSync.overview",
+          "group": "navigation@1"
+        },
+        {
+          "command": "agentSync.sync",
+          "when": "view == agentSync.overview",
+          "group": "navigation@2"
+        },
+        {
+          "command": "agentSync.preview",
+          "when": "view == agentSync.overview",
+          "group": "navigation@3"
+        },
+        {
+          "command": "agentSync.importSkills",
+          "when": "view == agentSync.overview",
+          "group": "navigation@4"
+        },
+        {
+          "command": "agentSync.selectStrategy",
+          "when": "view == agentSync.overview",
+          "group": "navigation@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "agentSync.removeAgentItem",
+          "when": "view == agentSync.overview && viewItem == agentItem",
+          "group": "inline@1"
+        },
+        {
+          "command": "agentSync.syncOperation",
+          "when": "view == agentSync.overview && viewItem == previewOperation",
+          "group": "inline@1"
+        },
+        {
+          "command": "agentSync.ignoreOperation",
+          "when": "view == agentSync.overview && viewItem == previewOperation",
+          "group": "inline@2"
+        },
+        {
+          "command": "agentSync.restoreOperation",
+          "when": "view == agentSync.overview && viewItem == ignoredOperation",
+          "group": "inline@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Proj Agent Sync",
+      "properties": {
+        "agentSync.strategy": {
+          "type": "string",
+          "default": "copy",
+          "enum": ["copy", "symlink"],
+          "description": "Sync strategy: copy files or create symbolic links"
+        },
+        "agentSync.autoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically sync when config files change"
+        },
+        "agentSync.debounceMs": {
+          "type": "number",
+          "default": 2000,
+          "description": "Debounce delay (ms) for auto-sync after file changes"
+        },
+        "agentSync.scope": {
+          "type": "string",
+          "default": "user",
+          "enum": ["user", "workspace", "both"],
+          "description": "Sync scope: user-global configs, workspace configs, or both"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "lint": "npx tsc --noEmit",
+    "package:vsix": "npx @vscode/vsce package",
+    "publish:vsce": "npx @vscode/vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
